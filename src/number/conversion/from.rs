@@ -404,8 +404,8 @@ impl FromStr for Number {
     /// | Radix | Format | Prefix |
     /// | :---: | :----: | :----: |
     /// | 2     | binary | `0b`   |
-    /// | 6     |  hex   | '0x'   |
     /// | 8     | octal  | '0o'   |
+    /// | 16    |  hex   | '0x'   |
     /// | 64    | base64 | 'b64'  |
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         if let Ok(n) = Number::from_binary_str_with_prefix(s, true) {
@@ -473,6 +473,13 @@ mod test {
     #[case::from_str_b64_2("b64NDM1NDMuMzIyOTM4NDAz", "43543.322938403")]
     #[case::from_str_b64_3("b64NDM1MjQzOTg1MjQzMzE0OQ==", "4352439852433149")]
     #[case::from_str_b64_4("b64LTAwMDAwMDAwMC4wMDAwMDAwMDAw", "-000000000.0000000000")]
+    #[case::from_str_hex_1("0x20FDE.3CBD04", "135134.3980548")]
+    #[case::from_str_hex_2("-0x20FDE.3CBD04", "-135134.3980548")]
+    #[case::from_str_hex_3("0x1", "1")]
+    #[case::from_str_hex_4(
+        "0xd0d0c7c5742a63ee3d89fb998ca24c7a",
+        "277563472713248395635956171186146266234"
+    )]
     ///
     /// `from_str` REQUIRES FORMATS HAVE A SPECIFIC PREFIX!
     ///

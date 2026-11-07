@@ -370,9 +370,9 @@ impl Num for Number {
     fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
         match radix {
             2 => Number::from_binary_str_with_prefix(str, false),
-            6 => Number::from_hexadecimal_str_with_prefix(str, false),
             8 => Number::from_octal_str_with_prefix(str, false),
             10 => str.parse::<Number>(),
+            16 => Number::from_hexadecimal_str_with_prefix(str, false),
             64 => Number::from_base64_str_with_prefix(str, false),
             _ => Err(NumberError::UnsupportedRadix(radix)),
         }
@@ -448,6 +448,22 @@ mod test {
         let e = Number::from_str(expect).unwrap();
         let r = x + y;
         assert_eq!(r, e, "expected {e:?} got {r:?}");
+    }
+
+    #[rstest]
+    // TODO: should prob add more radicies to test (b64, octal, etc)
+    #[case::hex1("20FDE.3CBD04", 16, "135134.3980548")]
+    #[case::hex2("-20FDE.3CBD04", 16, "-135134.3980548")]
+    #[case::hex3("1", 16, "1")]
+    #[case::hex4(
+        "d0d0c7c5742a63ee3d89fb998ca24c7a",
+        16,
+        "277563472713248395635956171186146266234"
+    )]
+    fn from_str_radix(#[case] num_as_str: &str, #[case] radix: u32, #[case] expect: &str) {
+        let x = Number::from_str_radix(num_as_str, radix).expect("valid parsing");
+        let e = Number::from_str(expect).unwrap();
+        assert_eq!(x, e, "expected {e:?} got {x:?}");
     }
 
     #[rstest]
