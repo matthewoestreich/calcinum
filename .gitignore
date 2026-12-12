@@ -1,5 +1,6 @@
 conversion_big.rs
 NOTES.md
+install.sh
 
 # Compiled artifacts
 /target/
